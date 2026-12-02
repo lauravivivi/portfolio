@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laura Vītoliņa — Artist Portfolio</title>
+  <!-- Importing high-contrast editorial serif (Newsreader) & clean neo-grotesque sans-serif (Plus Jakarta Sans / Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --ink-black: #141413;
+      --ink-muted: #5C5852;
+      --border-line: rgba(20, 20, 19, 0.18);
+      --frame-sand: #E8DEC8;
+      --serif-display: 'Newsreader', Georgia, serif;
+      --sans-ui: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      /* Tiled Mulberry Paper Background with subtle procedural SVG fiber & grain */
+      background-color: #F4EFEA;
+      background-image: 
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3Cg stroke='%238c8275' stroke-opacity='0.14' stroke-width='0.6' fill='none' stroke-linecap='round'%3E%3Cpath d='M35 42 C 52 38, 65 55, 84 49'/%3E%3Cpath d='M210 25 C 228 45, 215 70, 232 88'/%3E%3Cpath d='M320 110 C 305 128, 330 142, 318 165'/%3E%3Cpath d='M90 195 C 115 190, 125 212, 148 205'/%3E%3Cpath d='M265 240 C 250 265, 275 280, 260 305'/%3E%3Cpath d='M45 315 C 68 325, 82 310, 102 328'/%3E%3Cpath d='M165 350 C 180 335, 198 358, 215 345'/%3E%3Cpath d='M345 330 C 362 348, 350 370, 368 385'/%3E%3Cpath d='M140 95 C 155 112, 142 128, 158 140'/%3E%3Cpath d='M290 45 C 310 42, 322 58, 340 52'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 400px 400px;
+      background-attachment: scroll;
+      
+      color: var(--ink-black);
+      font-family: var(--sans-ui);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Editorial Display Serif Typography */
+    h1, h2, .nav-brand, .art-title, .section-heading {
+      font-family: var(--serif-display);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    /* Sticky Frosted 3-Column Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 1.25rem 3.5vw;
+      background-color: rgba(244, 239, 234, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .nav-brand {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+      color: var(--ink-black);
+      justify-self: start;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2.25rem;
+    }
+
+    nav a, .header-action {
+      text-decoration: none;
+      color: var(--ink-black);
+      font-family: var(--sans-ui);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      position: relative;
+      padding-bottom: 3px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .header-location {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .header-right {
+      justify-self: end;
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    /* Minimalist hover underline */
+    nav a::after, .header-action::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1.5px;
+      background-color: var(--ink-black);
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover::after, .header-action:hover::after {
+      width: 100%;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 3.5vw;
+    }
+
+    /* Hero Statement - Asymmetric Editorial Split */
+    .hero {
+      padding: 3.5rem 0 2.75rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 5.5vw, 4.75rem);
+      line-height: 1.02;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-subrow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+
+    .hero-subtitle {
+      grid-column: 2;
+      font-size: 0.88rem;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--ink-black);
+      letter-spacing: -0.005em;
+      max-width: 560px;
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 3rem 0 1.75rem;
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      line-height: 1.1;
+    }
+
+    .section-meta {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* 4-Column Artwork Gallery Grid */
+    .artwork-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.25rem 1.5rem;
+      padding-bottom: 5.5rem;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .art-piece {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .art-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.08;
+      background: radial-gradient(circle at 50% 42%, #EFE6D4 0%, #DFD2B8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+      overflow: hidden;
+      padding: 1.75rem;
+      transition: transform 0.35s ease;
+    }
+
+    .art-piece:hover .art-placeholder {
+      transform: translateY(-3px);
+    }
+
+    .art-img-frame {
+      width: 78%;
+      height: 82%;
+      object-fit: cover;
+      box-shadow: 0 14px 28px rgba(20, 20, 19, 0.14);
+      background: #F7F4EE;
+      transition: transform 0.4s ease;
+    }
+
+    .art-piece:hover .art-img-frame {
+      transform: scale(1.02);
+    }
+
+    /* Interactive Bookmark Button in Bottom-Right of Frame */
+    .bookmark-btn {
+      position: absolute;
+      bottom: 0.85rem;
+      right: 0.85rem;
+      width: 28px;
+      height: 28px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-black);
+      opacity: 0.78;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 5;
+    }
+
+    .bookmark-btn:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .bookmark-btn.saved svg {
+      fill: var(--ink-black);
+    }
+
+    .art-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink-black);
+      margin-bottom: 0.9rem;
+    }
+
+    /* Two-column Metadata Spec Grid */
+    .art-specs {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-line);
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .spec-label {
+      display: block;
+      font-weight: 600;
+      color: var(--ink-black);
+    }
+
+    .spec-value {
+      display: block;
+      font-weight: 400;
+      color: var(--ink-black);
+    }
+
+    /* Bottom Hairline Action Bar */
+    .art-action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-line);
+      font-size: 0.8rem;
+    }
+
+    .art-action-label {
+      font-weight: 600;
+      color: var(--ink-black);
+    }
+
+    .art-action-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ink-black);
+    }
+
+    .art-plus-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background-color: rgba(20, 20, 19, 0.08);
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .art-piece:hover .art-plus-btn {
+      background-color: var(--ink-black);
+      color: #F4EFEA;
+    }
+
+    /* About Section - Two Column Editorial Split */
+    .about-section {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 4rem;
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .about-subnote {
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .about-text p {
+      font-size: 0.96rem;
+      line-height: 1.78;
+      margin-bottom: 1.4rem;
+      max-width: 64ch;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* CV Section - Structured Timeline Table */
+    .cv-section {
+      padding: 5rem 0 7rem;
+    }
+
+    .cv-row {
+      display: grid;
+      grid-template-columns: 120px 1.4fr 1fr;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--border-line);
+      font-size: 0.85rem;
+      align-items: baseline;
+      transition: background-color 0.2s ease;
+    }
+
+    .cv-row:hover {
+      background-color: rgba(20, 20, 19, 0.025);
+    }
+
+    .cv-row:first-of-type {
+      border-top: 1px solid var(--border-line);
+    }
+
+    .cv-year {
+      font-weight: 600;
+      color: var(--ink-black);
+    }
+
+    .cv-show-title {
+      font-family: var(--serif-display);
+      font-size: 1.04rem;
+      font-weight: 600;
+    }
+
+    .cv-location {
+      text-align: right;
+      color: var(--ink-muted);
+    }
+
+    /* Minimalist Footer */
+    footer {
+      padding: 2.5rem 3.5vw;
+      border-top: 1px solid var(--border-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-black);
+    }
+
+    /* Lightbox Modal for Artwork Preview */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(244, 239, 234, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-box {
+      width: min(86vw, 440px);
+      aspect-ratio: 1 / 1.08;
+      background: radial-gradient(circle at 50% 42%, #EFE6D4 0%, #DFD2B8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .lightbox-art-inner {
+      width: 80%;
+      height: 84%;
+      object-fit: contain;
+      box-shadow: 0 18px 36px rgba(20, 20, 19, 0.16);
+      background: #F7F4EE;
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      max-width: 520px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.75rem;
+      right: 3.5vw;
+      background: none;
+      border: none;
+      font-family: var(--sans-ui);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-black);
+      cursor: pointer;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 1120px) {
+      .artwork-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-subrow {
+        grid-template-columns: 1fr;
+      }
+      .hero-subtitle {
+        grid-column: 1;
+      }
+    }
+
+    @media (max-width: 680px) {
+      header {
+        grid-template-columns: 1fr auto;
+      }
+      .header-right {
+        display: none;
+      }
+      nav ul {
+        gap: 1.25rem;
+      }
+      .about-section {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+      .cv-row {
+        grid-template-columns: 85px 1fr;
+      }
+      .cv-location {
+        grid-column: 2;
+        text-align: left;
+        margin-top: 0.25rem;
+      }
+      .artwork-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="nav-brand">Laura Vītoliņa</a>
+    <nav>
+      <ul>
+        <li><a href="#artwork">Artwork</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#cv">CV</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <span class="header-location">Paris, France</span>
+      <button type="button" class="header-action" id="saved-counter" onclick="toggleSavedFilter()">Saved [0]</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Asymmetric Hero Section -->
+    <section class="hero">
+      <h1>Selected Works</h1>
+      <div class="hero-subrow">
+        <p class="hero-subtitle">I give silence a shadow, gravity to emotion, as nothing is real until observed. Working across large-scale canvases built on sharp tonal contrasts and shifting light, my practice examines solitude not as absence, but as a physical, resonant space.</p>
+      </div>
+    </section>
+
+    <!-- 4-Column Artwork Gallery Section -->
+    <section id="artwork">
+      <div class="artwork-grid" id="artwork-grid">
+        <!-- Work 01 -->
+        <article class="art-piece" data-id="work-1" onclick="openLightbox('work-1')">
+          <div class="art-placeholder">
+            <img src="N2.png" alt="Weight of Solitude" class="art-img-frame">
+            <button type="button" class="bookmark-btn" aria-label="Save artwork" onclick="toggleSave(event, 'work-1')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 3h12v18l-6-4.5L6 21V3z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="art-title">Weight of Solitude</h3>
+          <div class="art-specs">
+            <div>
+              <span class="spec-label">Medium</span>
+              <span class="spec-value">Oil &amp; cold wax on canvas</span>
+            </div>
+            <div>
+              <span class="spec-label">Dimensions</span>
+              <span class="spec-value">160 × 190 cm</span>
+            </div>
+          </div>
+          <div class="art-action-bar">
+            <span class="art-action-label">Inspect Work</span>
+            <div class="art-action-right">
+              <span>2026</span>
+              <span class="art-plus-btn">+</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work 02 -->
+        <article class="art-piece" data-id="work-2" onclick="openLightbox('work-2')">
+          <div class="art-placeholder">
+            <img src="N3.png" alt="Echoes in the Ether" class="art-img-frame">
+            <button type="button" class="bookmark-btn" aria-label="Save artwork" onclick="toggleSave(event, 'work-2')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 3h12v18l-6-4.5L6 21V3z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="art-title">Echoes in the Ether</h3>
+          <div class="art-specs">
+            <div>
+              <span class="spec-label">Medium</span>
+              <span class="spec-value">Ink &amp; wash on paper</span>
+            </div>
+            <div>
+              <span class="spec-label">Dimensions</span>
+              <span class="spec-value">76 × 102 cm</span>
+            </div>
+          </div>
+          <div class="art-action-bar">
+            <span class="art-action-label">Inspect Work</span>
+            <div class="art-action-right">
+              <span>2026</span>
+              <span class="art-plus-btn">+</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work 03 -->
+        <article class="art-piece" data-id="work-3" onclick="openLightbox('work-3')">
+          <div class="art-placeholder">
+            <img src="Bell_Movement_crop.jpg" alt="Choral Resonance" class="art-img-frame">
+            <button type="button" class="bookmark-btn" aria-label="Save artwork" onclick="toggleSave(event, 'work-3')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 3h12v18l-6-4.5L6 21V3z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="art-title">Choral Resonance</h3>
+          <div class="art-specs">
+            <div>
+              <span class="spec-label">Medium</span>
+              <span class="spec-value">Watercolor &amp; pigment</span>
+            </div>
+            <div>
+              <span class="spec-label">Dimensions</span>
+              <span class="spec-value">120 × 150 cm</span>
+            </div>
+          </div>
+          <div class="art-action-bar">
+            <span class="art-action-label">Inspect Work</span>
+            <div class="art-action-right">
+              <span>2025</span>
+              <span class="art-plus-btn">+</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work 04 -->
+        <article class="art-piece" data-id="work-4" onclick="openLightbox('work-4')">
+          <div class="art-placeholder">
+            <img src="Lift_crop.jpg" alt="Ascension" class="art-img-frame">
+            <button type="button" class="bookmark-btn" aria-label="Save artwork" onclick="toggleSave(event, 'work-4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 3h12v18l-6-4.5L6 21V3z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="art-title">Ascension</h3>
+          <div class="art-specs">
+            <div>
+              <span class="spec-label">Medium</span>
+              <span class="spec-value">Acrylic &amp; raw pigment</span>
+            </div>
+            <div>
+              <span class="spec-label">Dimensions</span>
+              <span class="spec-value">180 × 210 cm</span>
+            </div>
+          </div>
+          <div class="art-action-bar">
+            <span class="art-action-label">Inspect Work</span>
+            <div class="art-action-right">
+              <span>2025</span>
+              <span class="art-plus-btn">+</span>
+            </div>
+          </div>
+        </article>
+        
+        <!-- Work 05 -->
+        <article class="art-piece" data-id="work-5" onclick="openLightbox('work-5')">
+          <div class="art-placeholder">
+            <img src="Bell_Crop.jpg" alt="Gestural Shift" class="art-img-frame">
+            <button type="button" class="bookmark-btn" aria-label="Save artwork" onclick="toggleSave(event, 'work-5')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 3h12v18l-6-4.5L6 21V3z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="art-title">Gestural Shift</h3>
+          <div class="art-specs">
+            <div>
+              <span class="spec-label">Medium</span>
+              <span class="spec-value">Oil on canvas</span>
+            </div>
+            <div>
+              <span class="spec-label">Dimensions</span>
+              <span class="spec-value">140 × 160 cm</span>
+            </div>
+          </div>
+          <div class="art-action-bar">
+            <span class="art-action-label">Inspect Work</span>
+            <div class="art-action-right">
+              <span>2025</span>
+              <span class="art-plus-btn">+</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work 06 -->
+        <article class="art-piece" data-id="work-6" onclick="openLightbox('work-6')">
+          <div class="art-placeholder">
+            <img src="Circle.jpg" alt="Bowing Form" class="art-img-frame">
+            <button type="button" class="bookmark-btn" aria-label="Save artwork" onclick="toggleSave(event, 'work-6')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 3h12v18l-6-4.5L6 21V3z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="art-title">Bowing Form</h3>
+          <div class="art-specs">
+            <div>
+              <span class="spec-label">Medium</span>
+              <span class="spec-value">Oil &amp; pastel</span>
+            </div>
+            <div>
+              <span class="spec-label">Dimensions</span>
+              <span class="spec-value">110 × 140 cm</span>
+            </div>
+          </div>
+          <div class="art-action-bar">
+            <span class="art-action-label">Inspect Work</span>
+            <div class="art-action-right">
+              <span>2024</span>
+              <span class="art-plus-btn">+</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work 07 -->
+        <article class="art-piece" data-id="work-7" onclick="openLightbox('work-7')">
+          <div class="art-placeholder">
+            <img src="V3.jpg" alt="The Observer" class="art-img-frame">
+            <button type="button" class="bookmark-btn" aria-label="Save artwork" onclick="toggleSave(event, 'work-7')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 3h12v18l-6-4.5L6 21V3z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="art-title">The Observer</h3>
+          <div class="art-specs">
+            <div>
+              <span class="spec-label">Medium</span>
+              <span class="spec-value">Oil &amp; acrylic on linen</span>
+            </div>
+            <div>
+              <span class="spec-label">Dimensions</span>
+              <span class="spec-value">200 × 240 cm</span>
+            </div>
+          </div>
+          <div class="art-action-bar">
+            <span class="art-action-label">Inspect Work</span>
+            <div class="art-action-right">
+              <span>2026</span>
+              <span class="art-plus-btn">+</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work 08 -->
+        <article class="art-piece" data-id="work-8" onclick="openLightbox('work-8')">
+          <div class="art-placeholder">
+            <img src="N1.png" alt="Shadow of Stillness" class="art-img-frame">
+            <button type="button" class="bookmark-btn" aria-label="Save artwork" onclick="toggleSave(event, 'work-8')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 3h12v18l-6-4.5L6 21V3z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="art-title">Shadow of Stillness</h3>
+          <div class="art-specs">
+            <div>
+              <span class="spec-label">Medium</span>
+              <span class="spec-value">Ink &amp; acrylic on paper</span>
+            </div>
+            <div>
+              <span class="spec-label">Dimensions</span>
+              <span class="spec-value">65 × 85 cm</span>
+            </div>
+          </div>
+          <div class="art-action-bar">
+            <span class="art-action-label">Inspect Work</span>
+            <div class="art-action-right">
+              <span>2026</span>
+              <span class="art-plus-btn">+</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work 09 -->
+        <article class="art-piece" data-id="work-9" onclick="openLightbox('work-9')">
+          <div class="art-placeholder">
+            <img src="IMG_0899.jpg" alt="Interior Space" class="art-img-frame">
+            <button type="button" class="bookmark-btn" aria-label="Save artwork" onclick="toggleSave(event, 'work-9')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 3h12v18l-6-4.5L6 21V3z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="art-title">Interior Space</h3>
+          <div class="art-specs">
+            <div>
+              <span class="spec-label">Medium</span>
+              <span class="spec-value">Mixed media on canvas</span>
+            </div>
+            <div>
+              <span class="spec-label">Dimensions</span>
+              <span class="spec-value">150 × 180 cm</span>
+            </div>
+          </div>
+          <div class="art-action-bar">
+            <span class="art-action-label">Inspect Work</span>
+            <div class="art-action-right">
+              <span>2026</span>
+              <span class="art-plus-btn">+</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Two-Column Editorial About Section -->
+    <section id="about" class="about-section">
+      <div>
+        <h2 class="section-heading">About</h2>
+        <p class="about-subnote">Statement &amp; Biography</p>
+      </div>
+      <div class="about-text">
+        <p>I give silence a shadow, gravity to emotion, as nothing is real until observed. Working across large-scale canvases built on sharp tonal contrasts and shifting light, my practice examines solitude not as absence, but as a physical, resonant space. I translate internal states like grief, stillness, and spiritual inquiry into raw gestural movement balanced by deliberate structure. Infused by Baltic choir traditions of quiet endurance, choreography, and depth psychology, each painting serves as a physical record of presence: an invitation for the viewer to pause, witness their own interiority, and experience the shared weight of human connection.</p>
+        <p>Laura Vītoliņa is a Latvian artist based in Paris, France, after years of living in San Francisco and Texas. During her studies she resided in Castiglion Fiorentino, Italy, where she learned traditional printmaking methods. Laura Vītoliņa received her Bachelor of Science from Texas A&amp;M University and Master of Arts from the Academy of Art in San Francisco. Currently, she is a 3D Designer at Adobe, exploring abstract painting and printmaking.</p>
+      </div>
+    </section>
+
+    <!-- Curriculum Vitae Section -->
+    <section id="cv" class="cv-section">
+      <div class="section-header">
+        <h2 class="section-heading">Curriculum Vitae</h2>
+        <span class="section-meta">Practice, Residencies &amp; Education</span>
+      </div>
+
+      <div class="cv-row">
+        <span class="cv-year">Present</span>
+        <span>Studio Practice — <span class="cv-show-title">Abstract Painting &amp; Printmaking</span></span>
+        <span class="cv-location">Paris, France</span>
+      </div>
+      <div class="cv-row">
+        <span class="cv-year">Current</span>
+        <span>3D Designer — <span class="cv-show-title">Adobe</span></span>
+        <span class="cv-location">Paris / San Francisco</span>
+      </div>
+      <div class="cv-row">
+        <span class="cv-year">Education</span>
+        <span><span class="cv-show-title">Master of Arts</span> — Academy of Art University</span>
+        <span class="cv-location">San Francisco, California</span>
+      </div>
+      <div class="cv-row">
+        <span class="cv-year">Residency</span>
+        <span>Traditional Printmaking Studies — <span class="cv-show-title">Intaglio &amp; Etching</span></span>
+        <span class="cv-location">Castiglion Fiorentino, Italy</span>
+      </div>
+      <div class="cv-row">
+        <span class="cv-year">Education</span>
+        <span><span class="cv-show-title">Bachelor of Science</span> — Texas A&amp;M University</span>
+        <span class="cv-location">College Station, Texas</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Laura Vītoliņa</span>
+    <span>Paris, France</span>
+  </footer>
+
+  <!-- Interactive Click-to-Inspect Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">Close</button>
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <img class="lightbox-art-inner" id="lb-art-container" src="" alt="">
+    </div>
+    <div class="lightbox-caption" onclick="event.stopPropagation()">
+      <div id="lb-title" style="font-family: var(--serif-display); font-size: 1.45rem; font-weight: 600; margin-bottom: 0.35rem;"></div>
+      <div id="lb-meta" style="color: var(--ink-black); font-size: 0.84rem; font-weight: 500; margin-bottom: 0.55rem;"></div>
+      <div id="lb-desc" style="color: var(--ink-muted); font-size: 0.84rem; line-height: 1.6;"></div>
+    </div>
+  </div>
+
+  <script>
+    const worksData = {
+      'work-1': {
+        title: 'Weight of Solitude',
+        meta: 'Oil & cold wax on canvas • 160 × 190 cm • 2026',
+        desc: 'A dense, atmospheric exploration of heavy forms pushing against each other, creating a sense of pressure and internal gravity.',
+        img: 'N2.png'
+      },
+      'work-2': {
+        title: 'Echoes in the Ether',
+        meta: 'Ink & wash on paper • 76 × 102 cm • 2026',
+        desc: 'Subtle gestural marks mapping the faint residues of movement and memory across an expanse of quiet space.',
+        img: 'N3.png'
+      },
+      'work-3': {
+        title: 'Choral Resonance',
+        meta: 'Watercolor & pigment on rag • 120 × 150 cm • 2025',
+        desc: 'Layered washes informed by Baltic choral endurance and subtle harmonic tension building across the surface.',
+        img: 'Bell_Movement_crop.jpg'
+      },
+      'work-4': {
+        title: 'Ascension',
+        meta: 'Acrylic & raw pigment • 180 × 210 cm • 2025',
+        desc: 'A study in spatial weight and gestural movement, pairing deep indigo planes against warm, ascending crimson rhythms.',
+        img: 'Lift_crop.jpg'
+      },
+      'work-5': {
+        title: 'Gestural Shift',
+        meta: 'Oil on canvas • 140 × 160 cm • 2025',
+        desc: 'Translating internal states of transition into raw gestural movement balanced by sweeping, deliberate structure.',
+        img: 'Bell_Crop.jpg'
+      },
+      'work-6': {
+        title: 'Bowing Form',
+        meta: 'Oil & pastel • 110 × 140 cm • 2024',
+        desc: 'Examining the physical and spiritual posture of endurance through a singular, curving form flanked by sharp tonal contrasts.',
+        img: 'Circle.jpg'
+      },
+      'work-7': {
+        title: 'The Observer',
+        meta: 'Oil & acrylic on linen • 200 × 240 cm • 2026',
+        desc: 'An intense central light surrounded by thousands of deliberate marks, suggesting that nothing is real until it is observed.',
+        img: 'V3.jpg'
+      },
+      'work-8': {
+        title: 'Shadow of Stillness',
+        meta: 'Ink & acrylic on paper • 65 × 85 cm • 2026',
+        desc: 'Contrasting dense fields of pigment with raw architectural light to anchor a quiet, undeniable emotional presence.',
+        img: 'N1.png'
+      },
+      'work-9': {
+        title: 'Interior Space',
+        meta: 'Mixed media on canvas • 150 × 180 cm • 2026',
+        desc: 'A soft, expansive examination of solitude not as an absence, but as a physical, resonant, and brightly lit space.',
+        img: 'IMG_0899.jpg'
+      }
+    };
+
+    const savedWorks = new Set();
+    let showingOnlySaved = false;
+
+    function toggleSave(event, workId) {
+      event.stopPropagation();
+      const card = document.querySelector(`.art-piece[data-id="${workId}"]`);
+      const btn = card.querySelector('.bookmark-btn');
+
+      if (savedWorks.has(workId)) {
+        savedWorks.delete(workId);
+        btn.classList.remove('saved');
+      } else {
+        savedWorks.add(workId);
+        btn.classList.add('saved');
+      }
+
+      document.getElementById('saved-counter').textContent = `Saved [${savedWorks.size}]`;
+
+      if (showingOnlySaved) {
+        applySavedFilter();
+      }
+    }
+
+    function toggleSavedFilter() {
+      if (savedWorks.size === 0 && !showingOnlySaved) return;
+      showingOnlySaved = !showingOnlySaved;
+      applySavedFilter();
+    }
+
+    function applySavedFilter() {
+      const cards = document.querySelectorAll('.art-piece');
+      cards.forEach(card => {
+        const id = card.getAttribute('data-id');
+        if (showingOnlySaved && !savedWorks.has(id)) {
+          card.style.display = 'none';
+        } else {
+          card.style.display = 'flex';
+        }
+      });
+    }
+
+    function openLightbox(workId) {
+      const work = worksData[workId];
+      if (!work) return;
+
+      const imgEl = document.getElementById('lb-art-container');
+      imgEl.src = work.img;
+      imgEl.alt = work.title;
+      
+      document.getElementById('lb-title').textContent = work.title;
+      document.getElementById('lb-meta').textContent = work.meta;
+      document.getElementById('lb-desc').textContent = work.desc;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+</body>
+</html>
